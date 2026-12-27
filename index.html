@@ -26,15 +26,27 @@
 </head>
 <body>
 
-<!-- ================= TOPO: FOTO + TÍTULO ================= -->
+<!-- ============ TOPO: FOTO BEM GRANDE + NOME SOBREPOSTO ============ -->
+<!-- A foto ocupa o topo inteiro, de ponta a ponta, e o texto
+     "Enock de Souza" fica por cima dela, sobreposto na parte de baixo. -->
 <header class="topo">
-  <h1>ENOCK DE SOUZA</h1>
-
-  <!-- Troque este bloco pela foto real:
+  <!-- Troque este bloco pela foto real (ela já nasce bem grande,
+       ocupando o topo todo; o nome continua por cima dela):
        <img class="foto" src="foto-do-enock.jpg" alt="Foto do Enock de Souza"> -->
   <div class="foto foto-vazia" role="img" aria-label="Espaço reservado para a foto do Enock">
-    <span class="foto-icone">📷</span>
-    <span>Foto do Enock aqui</span>
+    <span class="foto-monograma">E</span>
+    <span class="foto-legenda">Fotografia do Enock</span>
+  </div>
+
+  <!-- Este bloco é o texto sobreposto na foto -->
+  <div class="topo-texto">
+    <p class="topo-etiqueta">Poesias &amp; Músicas</p>
+    <h1>Enock de Souza</h1>
+
+    <!-- Ornamento clássico: duas linhas finas e um losango no meio -->
+    <div class="ornamento" aria-hidden="true">
+      <span></span><i>◆</i><span></span>
+    </div>
   </div>
 </header>
 
@@ -54,7 +66,8 @@
 
 <!-- ================= SEÇÃO POESIAS (PDFs) ================= -->
 <section class="secao poesias" id="poesias">
-  <h2>POESIAS</h2>
+  <p class="secao-etiqueta">Parte I</p>
+  <h2>Poesias</h2>
   <p class="secao-dica">
     As poesias ficam em ordem alfabética, agrupadas pela primeira letra
     do título: as de A no grupo A, as de B no grupo B, e assim até o Z.
@@ -122,7 +135,8 @@
 
 <!-- ================= SEÇÃO MÚSICAS (ÁUDIOS) ================= -->
 <section class="secao musicas" id="musicas">
-  <h2>MÚSICAS</h2>
+  <p class="secao-etiqueta">Parte II</p>
+  <h2>Músicas</h2>
   <p class="secao-dica">Role a lista para ver todas as músicas. Toque no ▶ para ouvir.</p>
 
   <!-- Rolagem separada da seção de poesias: cada uma tem sua barra. -->
@@ -213,11 +227,11 @@
 
 <p class="aviso" id="aviso" role="status"></p>
 
-<footer class="rodape">Feito com carinho para o Enock de Souza 💛</footer>
+<footer class="rodape">Feito com carinho para Enock de Souza</footer>
 
 <!-- Ligação com o JavaScript: esta linha conecta o index.html ao script.js.
      Ela fica no fim do body para a página já estar montada quando o
      JavaScript rodar. -->
 <script src="script.js"></script>
 </body>
-</html>
+</html></html>
