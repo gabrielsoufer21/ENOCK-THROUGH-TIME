@@ -17,511 +17,207 @@
   </script>
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Biel em Missões</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Ícones -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <link rel="icon" type="image/png" href="Imagens/Site.png">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enock de Souza</title>
+  <!-- Ligação com o CSS: esta linha conecta o index.html ao style.css -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
 
+<!-- ================= TOPO: FOTO + TÍTULO ================= -->
+<header class="topo">
+  <h1>ENOCK DE SOUZA</h1>
 
-<!-- ================================================= -->
-<!-- MENU -->
-<!-- ================================================= -->
-
-<header class="menu">
-
-    <div class="logo">
-        BIEL EM MISSÕES
-    </div>
-
-    <nav>
-        <a href="#inicio">INÍCIO</a>
-
-        <a href="#videos">MISSÕES</a>
-
-        <a href="#JOCUM">JOCUM</a>
-
-    </nav>
-
-    <a href="#Whats" class="menu-button">
-        PARTICIPE
-    </a>
-
+  <!-- Troque este bloco pela foto real:
+       <img class="foto" src="foto-do-enock.jpg" alt="Foto do Enock de Souza"> -->
+  <div class="foto foto-vazia" role="img" aria-label="Espaço reservado para a foto do Enock">
+    <span class="foto-icone">📷</span>
+    <span>Foto do Enock aqui</span>
+  </div>
 </header>
 
+<!-- ============ APRESENTAÇÃO + DOIS BOTÕES ============ -->
+<section class="apresentacao">
+  <p class="texto">
+    Escreva aqui um texto de apresentação sobre o Enock: quem ele é,
+    o que ele gosta de escrever e de cantar, e o que a família vai
+    encontrar neste site.
+  </p>
 
-
-<!-- ================================================= -->
-<!-- SEÇÃO 1 - INÍCIO -->
-<!-- ================================================= -->
-
-<section id="inicio" class="hero">
-
-    <div class="hero-content">
-
-        <h1>
-            BIEL EM<br>
-            MISSÕES<br>
-        </h1>
-
-    
-        <a href="#calendario" class="main-button">
-            <strong>Trabalho</strong><br>
-            <strong>ANUAL</strong>
-        </a>
-
-        <a href="#JOCUM" class="main-button2">
-            <strong>JOCUM</strong>
-        </a>
-
-
-    </div>
-
+  <nav class="botoes" aria-label="Ir para as seções do site">
+    <a class="botao" href="#poesias">Poesias</a>
+    <a class="botao" href="#musicas">Músicas</a>
+  </nav>
 </section>
 
+<!-- ================= SEÇÃO POESIAS (PDFs) ================= -->
+<section class="secao poesias" id="poesias">
+  <h2>POESIAS</h2>
+  <p class="secao-dica">
+    As poesias ficam em ordem alfabética, agrupadas pela primeira letra
+    do título: as de A no grupo A, as de B no grupo B, e assim até o Z.
+    Role a lista e toque num cartão para abrir o PDF.
+  </p>
 
-<!-- ================================================= -->
-<!-- SEÇÃO 2 - VÍDEOS -->
-<!-- ================================================= -->
+  <!-- Esta caixa tem rolagem própria (barra lateral):
+       pode colocar muitos PDFs que a página não fica gigante. -->
+  <div class="lista-rolavel" id="lista-poesias" aria-label="Lista de poesias em PDF, de A a Z">
+    <!-- Índice de letras (A, B, C...): o JavaScript monta os botões
+         só com as letras que têm poesia. Toque numa letra para pular
+         direto para aquele grupo. -->
+    <nav class="indice-letras" id="indice-letras" aria-label="Ir para a letra"></nav>
 
-<section id="videos" class="video-section">
-
-    <div class="section-title">
-
-        <h2>
-            Minha Jornada em Missões
-        </h2>
-
+    <!-- COMO ADICIONAR UMA POESIA NOVA:
+         copie um cartão <a class="cartao-pdf"> inteiro e cole aqui dentro,
+         em qualquer lugar. Troque o título e coloque o arquivo no href,
+         por exemplo: href="poesias/amizade.pdf"
+         Não precisa se preocupar com a ordem: o JavaScript coloca cada
+         poesia no grupo da letra certa e ordena tudo de A a Z sozinho. -->
+    <div id="grupos-poesias">
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Saudade (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Amizade (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Coração (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Alvorada (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Zelo (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Beleza do campo (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Fé (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
+      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+        <span class="selo-pdf">PDF</span>
+        <strong>Versos ao vento (exemplo)</strong>
+        <small>Toque para abrir</small>
+      </a>
     </div>
+  </div>
+</section>
 
+<!-- ================= SEÇÃO MÚSICAS (ÁUDIOS) ================= -->
+<section class="secao musicas" id="musicas">
+  <h2>MÚSICAS</h2>
+  <p class="secao-dica">Role a lista para ver todas as músicas. Toque no ▶ para ouvir.</p>
 
-    <!-- CARROSSEL -->
-
-    <div class="carousel">
-
-        <!-- BOTÃO ESQUERDA -->
-
-        <button
-            class="arrow left"
-            onclick="previousVideo()"
-            type="button">
-
-            <i class="fa-solid fa-chevron-left"></i>
-
-        </button>
-
-
-        <!-- VÍDEOS -->
-
-        <div class="video-container">
-
-
-            <!-- VÍDEO 1 -->
-
-            <article class="video-card">
-
-                 <div class="video-wrapper">
-
-        <!-- FOTO QUE APARECE ANTES DO CLIQUE -->
-        <img
-            src="Imagens/evangelismo.jpeg"
-            class="video-capa"
-            alt="Capa do vídeo">
-
-        <!-- BOTÃO PLAY -->
-        <button class="play-button" onclick="abrirVideo(this)">
-            ▶
-        </button>
-
-
-                <iframe
-                    src="https://www.youtube.com/embed/sUZVww4JfYs?enablejsapi=1"
-                    title="Vídeo 1 - Minha Jornada em Missões"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-
-            </article>
-
-
-            <!-- VÍDEO 2 -->
-
-            <article class="video-card">
-
-                 <div class="video-wrapper">
-
-        <!-- FOTO QUE APARECE ANTES DO CLIQUE -->
-        <img
-            src="Imagens/trenamento.PNG"
-            class="video-capa"
-            alt="Capa do vídeo">
-
-        <!-- BOTÃO PLAY -->
-        <button class="play-button" onclick="abrirVideo(this)">
-            ▶
-        </button>
-
-
-                <iframe
-                    src="https://www.youtube.com/embed/Yz2ZvkuShWw?enablejsapi=1"
-                    title="Vídeo 2 - Minha Jornada em Missões"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-
-            </article>
-
-
-
-            <!-- VÍDEO 4 -->
-
-            <article class="video-card">
-
-                 <div class="video-wrapper">
-
-        <!-- FOTO QUE APARECE ANTES DO CLIQUE -->
-        <img
-            src="Imagens/turquia igreja.jpeg"
-            class="video-capa"
-            alt="Capa do vídeo">
-
-        <!-- BOTÃO PLAY -->
-        <button class="play-button" onclick="abrirVideo(this)">
-            ▶
-        </button>
-
-
-                <iframe
-                    src="https://www.youtube.com/embed/CQGkK43k6iw?enablejsapi=1"
-                    title="Vídeo 4 - Minha Jornada em Missões"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-
-            </article>
-
-
-            <!-- VÍDEO 5 -->
-
-            <article class="video-card">
-
-                 <div class="video-wrapper">
-
-        <!-- FOTO QUE APARECE ANTES DO CLIQUE -->
-        <img
-            src="Imagens/hatay.jpeg"
-            class="video-capa"
-            alt="Capa do vídeo">
-
-        <!-- BOTÃO PLAY -->
-        <button class="play-button" onclick="abrirVideo(this)">
-            ▶
-        </button>
-
-
-                <iframe
-                    src="https://www.youtube.com/embed/uPy1nzpvxR0?enablejsapi=1"
-                    title="Vídeo 5 - Minha Jornada em Missões"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-
-            </article>
-
-
-            <!-- VÍDEO 6 -->
-
-            <article class="video-card">
-
-                 <div class="video-wrapper">
-
-        <!-- FOTO QUE APARECE ANTES DO CLIQUE -->
-        <img
-            src="Imagens/Foto rio grande.PNG"
-            class="video-capa"
-            alt="Capa do vídeo">
-
-        <!-- BOTÃO PLAY -->
-        <button class="play-button" onclick="abrirVideo(this)">
-            ▶
-        </button>
-
-
-                <iframe
-                    src="https://www.youtube.com/embed/MCLtxA-6XVQ?enablejsapi=1"
-                    title="Vídeo 6 - Minha Jornada em Missões"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-
-            </article>
-
-
+  <!-- Rolagem separada da seção de poesias: cada uma tem sua barra. -->
+  <div class="lista-rolavel" aria-label="Lista de músicas em áudio">
+    <div class="grade">
+      <div class="coluna">
+        <!-- Para cada música real, coloque o arquivo no src do <audio>,
+             por exemplo: src="musicas/minha-musica.mp3" -->
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 1</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 1">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
         </div>
-
-
-        <!-- BOTÃO DIREITA -->
-
-        <button
-            class="arrow right"
-            onclick="nextVideo()"
-            type="button">
-
-            <i class="fa-solid fa-chevron-right"></i>
-
-        </button>
-
-    </div>
-
-</section>
-
-
-    <!-- REDES SOCIAIS -->
-
-    <div id="social" class="social">
-
-        <p>
-            SAIBA MAIS
-        </p>
-
-        <div class="social-icons">
-
-            <a href="https://www.instagram.com/gabrielsoufernandes?igsh=cndiamM3MGg0bmcz&utm_source=qr" target="_blank">
-                <i class="fa-brands fa-instagram"></i>
-            
-            </a>
-
-            <a href="https://www.youtube.com/@jocumveredas3649" target="_blank">
-                <i class="fa-brands fa-youtube"></i>
-              
-            </a>
-
-        
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 3</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 3">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
         </div>
-
-    </div>
-
-</section>
-
-
-<section class="historia-section">
-
-    <div class="historia-image"></div>
-
-    <button class="historia-toggle" id="historiaToggle">
-        <span>↓</span>
-    </button>
-
-    <div class="historia-panel" id="historiaPanel">
-
-        <div class="historia-content">
-
-            <h2>Nosso projeto</h2>
-
-            <p>
-                Aqui você coloca o texto da sua seção.
-            </p>
-
-            <p>
-                Aqui você pode colocar outro parágrafo
-                com mais informações.
-            </p>
-
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 5</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 5">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
         </div>
-
-    </div>
-
-</section>
-
-<!-- ================================================= -->
-<!-- SEÇÃO 3 - PARTICIPAR -->
-<!-- ================================================= -->
-        <!-- CARD 1 -->
-<section id="JOCUM" class="topicos">
-
-
-    <!-- TÓPICO 1 -->
-    <article class="topico">
-
-        <img
-            src="Imagens/trenamento.PNG"
-            alt="Imagem do projeto"
-            class="topico-imagem"
-        >
-
-        <div class="topico-conteudo">
-
-            <h2>
-                JOCUM
-            </h2>
-
-            <p>
-                Sou missionário em um movimento chamado JOCUM (Jovens Com Uma Missão);
-                fundado em 1960 por Loren Cunnihan. 
-                É um movimento internacional e interdenominacional. 
-                Estamos em todo o globo e somos de diversas denominações, 
-                todos voltados a uma missão, 
-                levar o evangelho até aquele que não foi alcançado!
-            </p>
-
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 7</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 7">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
         </div>
+      </div>
 
-    </article>
-
-
-    <!-- TÓPICO 2 -->
-    <article class="topico">
-
-        <img
-            src="Imagens/evangelismo.jpeg"
-            alt="Imagem do projeto"
-            class="topico-imagem"
-        >
-
-        <div class="topico-conteudo">
-
-        
-            <h2>
-                Tripé da JOCUM
-            </h2>
-
-            <p>
-                Como missionário da JOCUM,
-                trabalhamos em três frentes...
-            </p>
-
+      <div class="coluna">
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 2</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 2">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
         </div>
-
-    </article>
-
-
-    <!-- TÓPICO 3 -->
-    <article class="topico">
-
-        <img
-            src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800"
-            alt="Imagem do projeto"
-            class="topico-imagem"
-        >
-
-        <div class="topico-conteudo">
-
-           
-            <h2>
-                Participe
-            </h2>
-
-            <p>
-                Você pode partipar de missões junto comigo de três formas, 
-                orando, ofertando e indo! Você pode se um intercessor e batalhar 
-                em oração para que a vontade de Deus seja feita aqui na terra. 
-                Como missionário, vivo a minha vida em dependência de Deus. 
-                Preciso estar a todo momento pronto e preparado para responder 
-                em obediência a Ele. O Senhor sempre é fiel e provê de todas as 
-                maneiras, ofertando você pode fazer parte do que Ele está fazendo 
-                nas nações (Filipenses 4:17). O Senhor não chamou só alguns, 
-                mais a todos os Seus filhos a pregarem o evangelho, 
-                Ele nos deixou uma missão em Mateus 28:19!
-            </p>
-
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 4</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 4">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
         </div>
-
-    </article>
-
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 6</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 6">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
+        </div>
+        <div class="item-musica">
+          <p class="nome-musica">Nome da música 8</p>
+          <div class="player">
+            <button class="botao-play" type="button" aria-label="Tocar Nome da música 8">▶</button>
+            <div class="onda" aria-hidden="true"></div>
+            <span class="duracao">0:00</span>
+            <audio preload="metadata" src=""></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-    </div>
+<p class="aviso" id="aviso" role="status"></p>
 
-</section>
+<footer class="rodape">Feito com carinho para o Enock de Souza 💛</footer>
 
-<!-- ================================================= -->
-<!-- FINAL -->
-<!-- ================================================= -->
-
-<section class="final-section">
-
-    <div>
-
-        
-        <h2>
-            APOIE<br>
-            MISSÕES!
-        </h2>
-
-
-        <a href="https://wa.link/fr4mme" id="Whats" class="main-button">
-            <strong>CONTATO </strong>
-        </a>
-
-    </div>
-
-</section>
-
-
-<footer class="rodape-planeta">
-
-    <div class="rodape-planeta__orbita">
-
-        <!-- Texto que gira -->
-        <svg
-            class="rodape-planeta__texto"
-            viewBox="0 0 500 500"
-            aria-label="JOCUM VEREDAS • FAÇA PARTE • JOCUM VEREDAS • FAÇA PARTE"
-        >
-            <defs>
-                <path
-                    id="rodape-circulo-texto"
-                    d="M 250,250
-                       m -190,0
-                       a 190,190 0 1,1 380,0
-                       a 190,190 0 1,1 -380,0"
-                />
-            </defs>
-
-            <text>
-                <textPath
-                    href="#rodape-circulo-texto"
-                    startOffset="0%"
-                >
-                    CONHECER • A DEUS • FAZÊ-LO • CONHECIDO •
-                </textPath>
-            </text>
-        </svg>
-
-
-        <!-- Planeta -->
-        <img
-            class="rodape-planeta__imagem"
-            src="Imagens/globo.png"
-            alt="Planeta Terra"
-        >
-
-    </div>
-
-</footer>
-
-
-<!-- JAVASCRIPT -->
-
+<!-- Ligação com o JavaScript: esta linha conecta o index.html ao script.js.
+     Ela fica no fim do body para a página já estar montada quando o
+     JavaScript rodar. -->
 <script src="script.js"></script>
-
 </body>
-
 </html>
