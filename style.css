@@ -729,6 +729,415 @@ body.pdf-aberto { overflow: hidden; }
   .pdf-quadro, .pdf-exemplo { border-radius: 14px; }
 }
 
+/* ===== Galeria de fotos =====
+   Seção curta depois das músicas: foto grande com moldura fina
+   dourada, setas nas laterais, pontinhos e as miniaturas numa
+   fileira só, sempre na horizontal (rola para o lado se houver
+   muitas fotos, sem quebrar para uma segunda linha). */
+.galeria {
+  background: var(--marfim);
+  border-top: 1px solid var(--dourado);
+  padding-bottom: 64px;
+}
+
+.galeria .secao-dica { margin-bottom: 30px; }
+
+/* O palco da foto grande: centralizado e sem esticar a seção */
+.galeria-palco {
+  position: relative;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* A moldura: papel claro, fio dourado e cantos levemente
+   arredondados, como uma fotografia emoldurada */
+.galeria-abrir {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 520px;
+  padding: 8px;
+  border: 1px solid var(--dourado);
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 24px 44px -26px rgba(38, 35, 29, 0.5);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.galeria-abrir:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+/* A foto grande preenche a moldura sem distorcer */
+.galeria-foto {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  /* Só aparece quando o arquivo carrega de verdade; enquanto é
+     exemplo, quem aparece é o espaço reservado aqui embaixo */
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.galeria-foto.pronta { opacity: 1; }
+
+/* Espaço reservado da foto de exemplo, no verde do site */
+.galeria-reserva {
+  position: absolute;
+  inset: 8px;
+  border-radius: 10px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(165deg, #2c4033, #1a2820);
+  color: rgba(247, 243, 234, 0.9);
+}
+
+.galeria-reserva-ornamento {
+  font-size: 12px;
+  color: var(--dourado-claro);
+}
+
+.galeria-reserva-titulo {
+  font-family: var(--serifada);
+  font-style: italic;
+  font-size: clamp(24px, 5vw, 34px);
+  color: var(--marfim);
+}
+
+.galeria-reserva-arquivo {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 234, 0.7);
+}
+
+/* Setas discretas nas laterais: círculo verde com fio dourado */
+.galeria-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(201, 168, 106, 0.8);
+  border-radius: 50%;
+  background: rgba(28, 42, 33, 0.72);
+  color: var(--marfim);
+  font-family: var(--serifada);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.galeria-seta:hover, .galeria-seta:active {
+  background: var(--dourado-claro);
+  color: var(--verde);
+}
+
+.galeria-seta:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+.galeria-anterior { left: 18px; }
+.galeria-proxima { right: 18px; }
+
+/* Legenda discreta embaixo da foto grande */
+.galeria-legenda {
+  text-align: center;
+  font-family: var(--serifada);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--suave);
+  margin: 18px auto 0;
+  min-height: 24px;
+}
+
+/* Pontinhos indicadores, um para cada foto */
+.galeria-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.galeria-pontos button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--dourado);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.galeria-pontos button.ativo {
+  background: var(--dourado);
+  transform: scale(1.25);
+}
+
+.galeria-pontos button:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+/* As miniaturas: UMA fileira só, sempre na horizontal até a
+   última foto. O flex-wrap: nowrap impede quebrar para uma
+   segunda linha embaixo; se houver muitas fotos, a fileira
+   rola/desliza para o lado, com uma barrinha dourada embaixo. */
+.galeria-miniaturas {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  max-width: 840px;
+  margin: 22px auto 0;
+  padding: 4px 2px 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(176, 141, 87, 0.7) transparent;
+}
+
+.galeria-miniaturas::-webkit-scrollbar { height: 6px; }
+.galeria-miniaturas::-webkit-scrollbar-track { background: transparent; }
+.galeria-miniaturas::-webkit-scrollbar-thumb {
+  background: rgba(176, 141, 87, 0.7);
+  border-radius: 999px;
+}
+
+/* Cada miniatura tem tamanho fixo e não encolhe: é isso que faz
+   a fileira continuar para o lado em vez de apertar as fotos */
+.galeria-miniatura {
+  position: relative;
+  flex: none;
+  width: 112px;
+  height: 78px;
+  padding: 0;
+  border: 1px solid rgba(176, 141, 87, 0.4);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(160deg, #2c4033, #1a2820);
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Tons discretos diferentes nos espaços reservados de exemplo,
+   para já dar para ver a fileira navegando */
+.galeria-miniatura:nth-child(3n + 2) { background: linear-gradient(160deg, #4a3b28, #2b2118); }
+.galeria-miniatura:nth-child(3n) { background: linear-gradient(160deg, #37452f, #20291c); }
+
+.galeria-miniatura img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sem o arquivo ainda (exemplo), a imagem some e fica o fundo
+   com o nome da foto */
+.galeria-miniatura.sem-foto img { display: none; }
+
+.galeria-miniatura span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 6px 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--marfim);
+  background: linear-gradient(180deg, transparent, rgba(18, 27, 21, 0.78));
+}
+
+/* A miniatura da foto que está em destaque ganha a borda dourada */
+.galeria-miniatura.selecionada {
+  opacity: 1;
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 2px var(--dourado), 0 14px 24px -16px rgba(38, 35, 29, 0.55);
+}
+
+.galeria-miniatura:hover, .galeria-miniatura:active { opacity: 1; }
+
+.galeria-miniatura:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+/* ===== Foto ampliada sobreposta à página =====
+   Mesmo padrão da caixa do PDF: pontas arredondadas, círculo
+   com × na parte de cima e o site escurecido atrás. */
+body.foto-aberta { overflow: hidden; }
+
+.foto-sobreposta {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 44px 18px 22px;
+  background: rgba(18, 27, 21, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: pdf-aparecer 0.25s ease both;
+}
+
+.foto-sobreposta[hidden] { display: none; }
+
+.foto-caixa {
+  position: relative;
+  width: min(920px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 28px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
+  animation: pdf-subir 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Círculo com × na parte de cima, sobre a borda da caixa */
+.foto-fechar {
+  position: absolute;
+  top: -24px;
+  right: 22px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--dourado-claro);
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--marfim);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.foto-fechar:hover, .foto-fechar:active {
+  background: var(--dourado-claro);
+  color: var(--verde);
+  transform: scale(1.06);
+}
+
+.foto-fechar:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+.foto-cabecalho {
+  padding: 20px 88px 14px 26px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.foto-etiqueta {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dourado);
+}
+
+.foto-titulo {
+  margin: 0;
+  font-family: var(--serifada);
+  font-size: 24px;
+  color: var(--tinta);
+}
+
+.foto-corpo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 14px;
+}
+
+/* A foto ampliada aparece inteira, sem cortar as bordas */
+.foto-ampliada {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+  background: var(--verde);
+}
+
+.foto-ampliada[hidden] { display: none; }
+
+/* Aviso no lugar da foto enquanto ela é só um exemplo */
+.foto-exemplo {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 32px;
+  border: 1px dashed var(--linha);
+  border-radius: 18px;
+  background: #fffdf8;
+  color: var(--suave);
+  font-family: var(--serifada);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.foto-exemplo[hidden] { display: none; }
+
+.foto-exemplo strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--tinta);
+}
+
+.foto-exemplo p {
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+.foto-anterior { left: 26px; }
+.foto-proxima { right: 26px; }
+
+/* Celular: foto um pouco mais alta, setas e miniaturas menores,
+   mas a fileira continua sendo uma só, na horizontal */
+@media (max-width: 560px) {
+  .galeria-abrir { aspect-ratio: 4 / 3; }
+  .galeria-seta { width: 40px; height: 40px; font-size: 24px; }
+  .galeria-anterior { left: 12px; }
+  .galeria-proxima { right: 12px; }
+  .galeria-miniatura { width: 84px; height: 60px; }
+  .foto-sobreposta { padding: 40px 10px 12px; }
+  .foto-caixa { border-radius: 22px; }
+  .foto-fechar { top: -22px; right: 14px; width: 48px; height: 48px; }
+  .foto-cabecalho { padding: 16px 76px 12px 18px; }
+  .foto-titulo { font-size: 20px; }
+  .foto-corpo { padding: 10px; }
+  .foto-ampliada, .foto-exemplo { border-radius: 14px; }
+  .foto-anterior { left: 18px; }
+  .foto-proxima { right: 18px; }
+}
+
 /* ===== Aviso + rodapé ===== */
 .aviso {
   min-height: 24px;
@@ -753,9 +1162,10 @@ body.pdf-aberto { overflow: hidden; }
 
 /* Quem prefere menos movimento: sem levantar/crescer, só muda a sombra */
 @media (prefers-reduced-motion: reduce) {
-  .cartao-pdf, .item-musica, .botao, .botao-play, .pdf-fechar { transition: none; }
+  .cartao-pdf, .item-musica, .botao, .botao-play, .pdf-fechar,
+  .galeria-foto, .galeria-seta, .galeria-miniatura, .foto-fechar { transition: none; }
   .cartao-pdf.destacado, .item-musica.destacado { transform: none; }
-  .pdf-sobreposto, .pdf-caixa { animation: none; }
+  .pdf-sobreposto, .pdf-caixa, .foto-sobreposta, .foto-caixa { animation: none; }
 }
 
 /* Celular bem estreito: mantém as 2 colunas, só aperta os espaços */
