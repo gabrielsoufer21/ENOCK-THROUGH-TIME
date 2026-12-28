@@ -553,6 +553,182 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== PDF sobreposto à página =====
+   Ao tocar num cartão, o PDF não troca de página: ele aparece por
+   cima de todo o site, dentro de uma caixa de pontas arredondadas,
+   com um círculo com × na parte de cima para fechar e voltar à
+   página principal. Atrás da caixa, o site fica escurecido. */
+/* Com o PDF aberto, a página de trás não rola */
+body.pdf-aberto { overflow: hidden; }
+
+.pdf-sobreposto {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  /* Respiro em cima para o círculo do ×, que fica sobre a borda */
+  padding: 44px 18px 22px;
+  background: rgba(18, 27, 21, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: pdf-aparecer 0.25s ease both;
+}
+
+/* Escondido até alguém tocar num cartão de poesia */
+.pdf-sobreposto[hidden] { display: none; }
+
+@keyframes pdf-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* A forma de pontas arredondadas que guarda o PDF */
+.pdf-caixa {
+  position: relative;
+  width: min(920px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 28px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
+  animation: pdf-subir 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pdf-subir {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Círculo com × na parte de cima, sobre a borda da caixa:
+   tocar nele fecha o PDF e volta à página principal */
+.pdf-fechar {
+  position: absolute;
+  top: -24px;
+  right: 22px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--dourado-claro);
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--marfim);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pdf-fechar:hover, .pdf-fechar:active {
+  background: var(--dourado-claro);
+  color: var(--verde);
+  transform: scale(1.06);
+}
+
+.pdf-fechar:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+/* Cabeçalho da caixa: etiqueta pequena + título da poesia.
+   O respiro à direita deixa o título longe do círculo do × */
+.pdf-cabecalho {
+  padding: 20px 88px 14px 26px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.pdf-etiqueta {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dourado);
+}
+
+.pdf-titulo {
+  margin: 0;
+  font-family: var(--serifada);
+  font-size: 24px;
+  color: var(--tinta);
+}
+
+/* Link discreto de reserva, embaixo do título */
+.pdf-abrir-arquivo {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.pdf-abrir-arquivo[hidden] { display: none; }
+
+/* Corpo da caixa: é aqui que o PDF aparece, ocupando o resto */
+.pdf-corpo {
+  flex: 1;
+  min-height: 0;
+  padding: 14px;
+}
+
+.pdf-quadro {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.pdf-quadro[hidden] { display: none; }
+
+/* Aviso no lugar do PDF enquanto o cartão é só um exemplo */
+.pdf-exemplo {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 32px;
+  border: 1px dashed var(--linha);
+  border-radius: 18px;
+  background: #fffdf8;
+  color: var(--suave);
+  font-family: var(--serifada);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.pdf-exemplo[hidden] { display: none; }
+
+.pdf-exemplo strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--tinta);
+}
+
+.pdf-exemplo p {
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+/* Celular: a caixa ocupa quase a tela toda, mantendo as pontas
+   arredondadas e o círculo do × na parte de cima */
+@media (max-width: 560px) {
+  .pdf-sobreposto { padding: 40px 10px 12px; }
+  .pdf-caixa { border-radius: 22px; }
+  .pdf-fechar { top: -22px; right: 14px; width: 48px; height: 48px; }
+  .pdf-cabecalho { padding: 16px 76px 12px 18px; }
+  .pdf-titulo { font-size: 20px; }
+  .pdf-corpo { padding: 10px; }
+  .pdf-quadro, .pdf-exemplo { border-radius: 14px; }
+}
+
 /* ===== Aviso + rodapé ===== */
 .aviso {
   min-height: 24px;
@@ -577,8 +753,9 @@ body {
 
 /* Quem prefere menos movimento: sem levantar/crescer, só muda a sombra */
 @media (prefers-reduced-motion: reduce) {
-  .cartao-pdf, .item-musica, .botao, .botao-play { transition: none; }
+  .cartao-pdf, .item-musica, .botao, .botao-play, .pdf-fechar { transition: none; }
   .cartao-pdf.destacado, .item-musica.destacado { transform: none; }
+  .pdf-sobreposto, .pdf-caixa { animation: none; }
 }
 
 /* Celular bem estreito: mantém as 2 colunas, só aperta os espaços */
