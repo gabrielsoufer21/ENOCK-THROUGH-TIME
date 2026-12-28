@@ -104,18 +104,80 @@ organizarDeAaZ({
   rotuloIndice: "Ir para as músicas da letra ",
 });
 
-// ===== PDFs: enquanto o href for "#", avisa que falta o arquivo =====
-// Quando você colocar o PDF real no href, o cartão abre o arquivo.
+// ===== PDF sobreposto à página =====
+// Ao tocar num cartão de poesia, o PDF não abre outra página: ele
+// aparece por cima de todo o site, dentro da caixa de pontas
+// arredondadas (#pdf-sobreposto, no fim do index.html). O círculo
+// com × na parte de cima fecha o PDF e a pessoa já está de volta
+// à página principal, no mesmo lugar onde estava.
+const pdfSobreposto = document.querySelector("#pdf-sobreposto");
+const pdfQuadro = document.querySelector("#pdf-quadro");
+const pdfExemplo = document.querySelector("#pdf-exemplo");
+const pdfTitulo = document.querySelector("#pdf-titulo");
+const pdfExemploTitulo = document.querySelector("#pdf-exemplo-titulo");
+const pdfAbrirArquivo = document.querySelector("#pdf-abrir-arquivo");
+const botaoFecharPdf = document.querySelector("#pdf-fechar");
+
+// Guarda o cartão que abriu o PDF, para voltar o foco a ele ao fechar
+let cartaoQueAbriuPdf = null;
+
+function abrirPdf(cartao) {
+  const nome = cartao.querySelector("strong").textContent.trim();
+  const arquivo = cartao.getAttribute("href");
+  cartaoQueAbriuPdf = cartao;
+  pdfTitulo.textContent = nome;
+
+  if (!arquivo || arquivo === "#") {
+    // Cartão ainda de exemplo: a caixa abre com o aviso no lugar
+    // do PDF, para já dar para ver como ela fica sobre a página
+    pdfQuadro.hidden = true;
+    pdfQuadro.removeAttribute("src");
+    pdfAbrirArquivo.hidden = true;
+    pdfExemploTitulo.textContent = nome;
+    pdfExemplo.hidden = false;
+  } else {
+    // PDF de verdade: o arquivo do href entra no quadro da caixa
+    pdfExemplo.hidden = true;
+    pdfQuadro.src = arquivo;
+    pdfQuadro.title = nome;
+    pdfQuadro.hidden = false;
+    pdfAbrirArquivo.href = arquivo;
+    pdfAbrirArquivo.hidden = false;
+  }
+
+  pdfSobreposto.hidden = false;
+  // Trava a rolagem da página de trás enquanto o PDF está aberto
+  document.body.classList.add("pdf-aberto");
+  botaoFecharPdf.focus();
+}
+
+function fecharPdf() {
+  pdfSobreposto.hidden = true;
+  document.body.classList.remove("pdf-aberto");
+  // Tira o arquivo do quadro para ele parar de carregar
+  pdfQuadro.removeAttribute("src");
+  if (cartaoQueAbriuPdf) cartaoQueAbriuPdf.focus();
+}
+
+// Tocar num cartão abre o PDF sobreposto, sem sair da página
 document.querySelectorAll(".cartao-pdf").forEach((cartao) => {
   cartao.addEventListener("click", (evento) => {
-    if (cartao.getAttribute("href") === "#") {
-      evento.preventDefault();
-      const nome = cartao.querySelector("strong").textContent;
-      mostrarAviso(
-        '"' + nome + '" ainda é um exemplo. Coloque o arquivo PDF no href do cartão para ele abrir de verdade.'
-      );
-    }
+    evento.preventDefault();
+    abrirPdf(cartao);
   });
+});
+
+// O círculo com × fecha o PDF
+botaoFecharPdf.addEventListener("click", fecharPdf);
+
+// Tocar fora da caixa, no fundo escurecido, também fecha
+pdfSobreposto.addEventListener("click", (evento) => {
+  if (evento.target === pdfSobreposto) fecharPdf();
+});
+
+// A tecla Esc também fecha, para quem está no computador
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && !pdfSobreposto.hidden) fecharPdf();
 });
 
 // ===== Ondinha sonora de cada player =====
