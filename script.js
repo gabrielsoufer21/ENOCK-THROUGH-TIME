@@ -300,3 +300,233 @@ document
     item.addEventListener("focusin", destacar);
     item.addEventListener("focusout", tirarDestaque);
   });
+
+// ===== Galeria de fotos =====
+// A lista de fotos é a fileira de miniaturas do HTML: cada botão
+// .galeria-miniatura guarda o arquivo no data-foto e o nome no
+// data-legenda. Este código mostra a foto escolhida em destaque,
+// monta os pontinhos, marca a miniatura selecionada com a borda
+// dourada e abre a foto ampliada sobreposta ao tocar na foto
+// grande. Para adicionar foto nova, basta copiar uma miniatura
+// no HTML (veja o comentário "COMO ADICIONAR OU TROCAR UMA FOTO").
+const galeriaFoto = document.querySelector("#galeria-foto");
+const galeriaAbrir = document.querySelector("#galeria-abrir");
+const galeriaLegenda = document.querySelector("#galeria-legenda");
+const galeriaPontos = document.querySelector("#galeria-pontos");
+const galeriaMiniaturas = document.querySelector("#galeria-miniaturas");
+const miniaturas = Array.from(
+  document.querySelectorAll(".galeria-miniatura")
+);
+const reservaTitulo = document.querySelector("#galeria-reserva-titulo");
+const reservaArquivo = document.querySelector("#galeria-reserva-arquivo");
+
+const fotoSobreposta = document.querySelector("#foto-sobreposta");
+const fotoAmpliada = document.querySelector("#foto-ampliada");
+const fotoExemplo = document.querySelector("#foto-exemplo");
+const fotoExemploTitulo = document.querySelector("#foto-exemplo-titulo");
+const fotoExemploTexto = document.querySelector("#foto-exemplo-texto");
+const fotoAmpliadaTitulo = document.querySelector("#foto-ampliada-titulo");
+const botaoFecharFoto = document.querySelector("#foto-fechar");
+
+let fotoAtual = 0;
+// Verdadeiro quando o arquivo da foto em destaque carregou; falso
+// enquanto ela é só um exemplo aguardando o arquivo na pasta fotos/
+let fotoCarregou = false;
+
+// A foto grande só aparece por cima do espaço reservado quando o
+// arquivo carrega de verdade
+galeriaFoto.addEventListener("load", () => {
+  fotoCarregou = true;
+  galeriaFoto.classList.add("pronta");
+  atualizarFotoAmpliada();
+});
+galeriaFoto.addEventListener("error", () => {
+  fotoCarregou = false;
+  galeriaFoto.classList.remove("pronta");
+  atualizarFotoAmpliada();
+});
+
+// Miniatura sem arquivo ainda: esconde a imagem quebrada e deixa
+// só o fundo com o nome da foto
+miniaturas.forEach((miniatura) => {
+  const imagem = miniatura.querySelector("img");
+  if (!imagem) return;
+  const marcarSemFoto = () => miniatura.classList.add("sem-foto");
+  imagem.addEventListener("error", marcarSemFoto);
+  if (imagem.complete && imagem.naturalWidth === 0) marcarSemFoto();
+});
+
+// Um pontinho para cada foto, embaixo da foto grande
+const pontos = miniaturas.map((miniatura, indice) => {
+  const ponto = document.createElement("button");
+  ponto.type = "button";
+  ponto.setAttribute(
+    "aria-label",
+    "Ver a foto " + (indice + 1) + ": " + miniatura.dataset.legenda
+  );
+  ponto.addEventListener("click", () => mostrarFoto(indice));
+  galeriaPontos.appendChild(ponto);
+  return ponto;
+});
+
+// Mostra a foto do índice pedido (volta ao começo depois da
+// última, e à última antes da primeira)
+function mostrarFoto(indice) {
+  if (miniaturas.length === 0) return;
+  fotoAtual =
+    ((indice % miniaturas.length) + miniaturas.length) %
+    miniaturas.length;
+  const miniatura = miniaturas[fotoAtual];
+  const arquivo = miniatura.dataset.foto;
+  const legenda = miniatura.dataset.legenda;
+
+  // Troca a foto grande; se o arquivo ainda não existir, o espaço
+  // reservado aparece dizendo qual arquivo falta
+  fotoCarregou = false;
+  galeriaFoto.classList.remove("pronta");
+  galeriaFoto.src = arquivo;
+  galeriaFoto.alt = legenda;
+  if (galeriaFoto.complete && galeriaFoto.naturalWidth > 0) {
+    fotoCarregou = true;
+    galeriaFoto.classList.add("pronta");
+  }
+  reservaTitulo.textContent = legenda;
+  reservaArquivo.textContent = "Aguardando o arquivo " + arquivo;
+  galeriaAbrir.setAttribute("aria-label", "Ampliar a foto: " + legenda);
+  galeriaLegenda.textContent =
+    "Foto " + (fotoAtual + 1) + " de " + miniaturas.length +
+    " — " + legenda;
+
+  // Marca a miniatura selecionada (borda dourada) e o pontinho ativo
+  miniaturas.forEach((outra, i) => {
+    outra.classList.toggle("selecionada", i === fotoAtual);
+    if (i === fotoAtual) {
+      outra.setAttribute("aria-current", "true");
+    } else {
+      outra.removeAttribute("aria-current");
+    }
+  });
+  pontos.forEach((ponto, i) => {
+    ponto.classList.toggle("ativo", i === fotoAtual);
+  });
+
+  // Rola a fileira na horizontal até a miniatura selecionada
+  // ficar visível, sem mexer na rolagem da página
+  galeriaMiniaturas.scrollTo({
+    left:
+      miniatura.offsetLeft -
+      galeriaMiniaturas.clientWidth / 2 +
+      miniatura.clientWidth / 2,
+    behavior: "smooth",
+  });
+
+  atualizarFotoAmpliada();
+}
+
+// Mantém a caixa da foto ampliada combinando com a foto atual,
+// esteja ela aberta ou fechada
+function atualizarFotoAmpliada() {
+  if (miniaturas.length === 0) return;
+  const miniatura = miniaturas[fotoAtual];
+  const arquivo = miniatura.dataset.foto;
+  const legenda = miniatura.dataset.legenda;
+  fotoAmpliadaTitulo.textContent =
+    "Foto " + (fotoAtual + 1) + " de " + miniaturas.length +
+    " — " + legenda;
+
+  if (fotoCarregou) {
+    fotoExemplo.hidden = true;
+    fotoAmpliada.src = arquivo;
+    fotoAmpliada.alt = legenda;
+    fotoAmpliada.hidden = false;
+  } else {
+    // Foto ainda de exemplo: a caixa abre com o aviso no lugar
+    // da foto, igualzinho à caixa do PDF de exemplo
+    fotoAmpliada.hidden = true;
+    fotoAmpliada.removeAttribute("src");
+    fotoExemploTitulo.textContent = legenda;
+    fotoExemploTexto.textContent =
+      "Esta foto ainda é um exemplo. Coloque o arquivo " + arquivo +
+      " na pasta fotos do repositório e ela aparece aqui, maior, " +
+      "sobreposta à página.";
+    fotoExemplo.hidden = false;
+  }
+}
+
+// Setas nas laterais da foto grande
+document
+  .querySelector("#galeria-anterior")
+  .addEventListener("click", () => mostrarFoto(fotoAtual - 1));
+document
+  .querySelector("#galeria-proxima")
+  .addEventListener("click", () => mostrarFoto(fotoAtual + 1));
+
+// Tocar numa miniatura mostra aquela foto em destaque
+miniaturas.forEach((miniatura, indice) => {
+  miniatura.addEventListener("click", () => mostrarFoto(indice));
+});
+
+// Deslizar o dedo sobre a foto grande também navega; o toque
+// parado continua abrindo a foto ampliada
+let toqueInicioX = null;
+let deslizou = false;
+galeriaAbrir.addEventListener("pointerdown", (evento) => {
+  toqueInicioX = evento.clientX;
+  deslizou = false;
+});
+galeriaAbrir.addEventListener("pointerup", (evento) => {
+  if (toqueInicioX === null) return;
+  const distancia = evento.clientX - toqueInicioX;
+  toqueInicioX = null;
+  if (Math.abs(distancia) > 48) {
+    deslizou = true;
+    mostrarFoto(fotoAtual + (distancia < 0 ? 1 : -1));
+  }
+});
+
+// Tocar na foto grande abre ela maior, sobreposta ao site
+galeriaAbrir.addEventListener("click", () => {
+  if (deslizou) {
+    deslizou = false;
+    return;
+  }
+  atualizarFotoAmpliada();
+  fotoSobreposta.hidden = false;
+  // Trava a rolagem da página de trás enquanto a foto está aberta
+  document.body.classList.add("foto-aberta");
+  botaoFecharFoto.focus();
+});
+
+function fecharFoto() {
+  fotoSobreposta.hidden = true;
+  document.body.classList.remove("foto-aberta");
+  galeriaAbrir.focus();
+}
+
+// O círculo com × fecha a foto ampliada
+botaoFecharFoto.addEventListener("click", fecharFoto);
+
+// Tocar fora da caixa, no fundo escurecido, também fecha
+fotoSobreposta.addEventListener("click", (evento) => {
+  if (evento.target === fotoSobreposta) fecharFoto();
+});
+
+// Setas dentro da caixa: continua navegando sem fechar
+document
+  .querySelector("#foto-anterior")
+  .addEventListener("click", () => mostrarFoto(fotoAtual - 1));
+document
+  .querySelector("#foto-proxima")
+  .addEventListener("click", () => mostrarFoto(fotoAtual + 1));
+
+// No computador, com a foto ampliada aberta: Esc fecha e as
+// setas do teclado passam as fotos
+document.addEventListener("keydown", (evento) => {
+  if (fotoSobreposta.hidden) return;
+  if (evento.key === "Escape") fecharFoto();
+  if (evento.key === "ArrowLeft") mostrarFoto(fotoAtual - 1);
+  if (evento.key === "ArrowRight") mostrarFoto(fotoAtual + 1);
+});
+
+// Começa mostrando a primeira foto da fileira
+mostrarFoto(0);
