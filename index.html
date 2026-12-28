@@ -16,7 +16,8 @@
 
     document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
   </script>
-<!DOCTYPE html>
+
+
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -72,7 +73,8 @@
   <p class="secao-dica">
     As poesias ficam em ordem alfabética, agrupadas pela primeira letra
     do título: as de A no grupo A, as de B no grupo B, e assim até o Z.
-    Role a lista e toque num cartão para abrir o PDF.
+    Role a lista e toque num cartão: o PDF abre por cima da página,
+    sem sair daqui. Para fechar, toque no círculo com ×.
   </p>
 
   <!-- Esta caixa tem rolagem própria (barra lateral):
@@ -88,44 +90,46 @@
          em qualquer lugar. Troque o título e coloque o arquivo no href,
          por exemplo: href="poesias/amizade.pdf"
          Não precisa se preocupar com a ordem: o JavaScript coloca cada
-         poesia no grupo da letra certa e ordena tudo de A a Z sozinho. -->
+         poesia no grupo da letra certa e ordena tudo de A a Z sozinho.
+         Ao tocar no cartão, o PDF abre sobreposto à página (na caixa
+         de pontas arredondadas do fim do HTML), sem trocar de página. -->
     <div id="grupos-poesias">
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Saudade (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Amizade (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Coração (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Alvorada (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Zelo (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Beleza do campo (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Fé (exemplo)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="#" target="_blank" rel="noopener">
+      <a class="cartao-pdf" href="#">
         <span class="selo-pdf">PDF</span>
         <strong>Versos ao vento (exemplo)</strong>
         <small>Toque para abrir</small>
@@ -239,9 +243,51 @@
 
 <footer class="rodape">Feito com carinho para Enock de Souza</footer>
 
+<!-- ============ PDF SOBREPOSTO À PÁGINA ============ -->
+<!-- Ao tocar num cartão de poesia, o PDF abre aqui dentro, por cima
+     de todo o site, numa caixa de pontas arredondadas. O círculo
+     com × na parte de cima fecha o PDF e a pessoa já está de volta
+     à página principal, no mesmo lugar onde estava.
+     Não precisa mexer aqui ao adicionar poesias: o JavaScript
+     coloca o arquivo do cartão clicado dentro desta caixa. -->
+<div class="pdf-sobreposto" id="pdf-sobreposto" hidden>
+  <div class="pdf-caixa" role="dialog" aria-modal="true" aria-labelledby="pdf-titulo">
+    <!-- Círculo com × na parte de cima, sobre a borda da caixa -->
+    <button class="pdf-fechar" id="pdf-fechar" type="button" aria-label="Fechar o PDF">×</button>
+
+    <div class="pdf-cabecalho">
+      <p class="pdf-etiqueta">Poesia em PDF</p>
+      <p class="pdf-titulo" id="pdf-titulo">Poesia</p>
+      <!-- Saída de reserva, caso algum aparelho não mostre o PDF
+           dentro da caixa: abre o mesmo arquivo em outra aba -->
+      <a class="pdf-abrir-arquivo" id="pdf-abrir-arquivo" href="#" target="_blank" rel="noopener" hidden>Abrir o arquivo em outra aba</a>
+    </div>
+
+    <div class="pdf-corpo">
+      <!-- O PDF de verdade aparece neste quadro, com as pontas
+           arredondadas acompanhando a caixa -->
+      <iframe class="pdf-quadro" id="pdf-quadro" title="Poesia em PDF" hidden></iframe>
+
+      <!-- Enquanto o cartão for só um exemplo (href="#"), aparece
+           este aviso no lugar do PDF -->
+      <div class="pdf-exemplo" id="pdf-exemplo" hidden>
+        <div>
+          <strong id="pdf-exemplo-titulo"></strong>
+          <p>
+            Esta poesia ainda é um exemplo. Coloque o arquivo PDF no
+            href do cartão e, ao tocar nele, o PDF abre aqui dentro,
+            sobreposto à página.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Ligação com o JavaScript: esta linha conecta o index.html ao script.js.
      Ela fica no fim do body para a página já estar montada quando o
      JavaScript rodar. -->
 <script src="script.js"></script>
 </body>
+</html></body>
 </html></html></html>
