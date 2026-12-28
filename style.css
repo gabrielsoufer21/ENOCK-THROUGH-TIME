@@ -307,21 +307,17 @@ body {
   border-radius: 999px;
 }
 
-/* Grade de 2 colunas (usada nas músicas e dentro de cada letra) */
+/* Grade de 2 colunas dentro de cada letra, nas poesias e nas músicas */
 .grade {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
 
-.coluna {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
-
-/* ===== Poesias de A a Z ===== */
+/* ===== Poesias e músicas de A a Z =====
+   O mesmo índice de letras e os mesmos grupos servem para as duas
+   seções; nas músicas, as regras .musicas abaixo só trocam as cores
+   para combinarem com o fundo verde profundo. */
 /* Índice de letras no topo da lista: toque para pular até o grupo */
 .indice-letras {
   display: flex;
@@ -346,6 +342,19 @@ body {
 .indice-letras button:hover, .indice-letras button:active {
   background: var(--verde);
   color: var(--marfim);
+}
+
+/* Nas músicas (fundo verde), os botões das letras ficam em marfim
+   com fio dourado, e se preenchem de dourado ao passar o dedo */
+.musicas .indice-letras button {
+  border-color: rgba(201, 168, 106, 0.5);
+  color: var(--marfim);
+}
+
+.musicas .indice-letras button:hover,
+.musicas .indice-letras button:active {
+  background: var(--dourado-claro);
+  color: var(--verde);
 }
 
 /* Um grupo para cada letra: A, B, C... até Z */
@@ -387,6 +396,16 @@ body {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--suave);
+}
+
+/* Nas músicas, o cabeçalho da letra gruda sobre o verde profundo
+   (em vez do papel claro das poesias) */
+.musicas .letra-cabecalho {
+  background: linear-gradient(180deg, #1d2c22 78%, rgba(29, 44, 34, 0));
+}
+
+.musicas .letra-cabecalho .quantidade {
+  color: rgba(247, 243, 234, 0.65);
 }
 
 /* ===== Cartões das poesias: papel branco com fio dourado ===== */
