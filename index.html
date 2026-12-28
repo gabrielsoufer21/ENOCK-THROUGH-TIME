@@ -16,8 +16,8 @@
 
     document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
   </script>
-
-
+  
+  
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -61,13 +61,13 @@
   </p>
 
   <nav class="botoes" aria-label="Ir para as seções do site">
-    <a class="botao" href="#poesias">Poesias</a>
+    <a class="botao" href="#poesia">Poesias</a>
     <a class="botao" href="#musicas">Músicas</a>
   </nav>
 </section>
 
 <!-- ================= SEÇÃO POESIAS (PDFs) ================= -->
-<section class="secao poesias" id="poesias">
+<section class="secao poesia" id="poesia">
   <p class="secao-etiqueta">Parte I</p>
   <h2>Poesias</h2>
   <p class="secao-dica">
@@ -79,87 +79,89 @@
 
   <!-- Esta caixa tem rolagem própria (barra lateral):
        pode colocar muitos PDFs que a página não fica gigante. -->
-  <div class="lista-rolavel" id="lista-poesias" aria-label="Lista de poesias em PDF, de A a Z">
+  <div class="lista-rolavel" id="lista-poesia" aria-label="Lista de poesias em PDF, de A a Z">
     <!-- Índice de letras (A, B, C...): o JavaScript monta os botões
          só com as letras que têm poesia. Toque numa letra para pular
          direto para aquele grupo. -->
     <nav class="indice-letras" id="indice-letras" aria-label="Ir para a letra"></nav>
 
     <!-- COMO ADICIONAR UMA POESIA NOVA:
-         copie um cartão <a class="cartao-pdf"> inteiro e cole aqui dentro,
+         os PDFs ficam na pasta "poesia" (no singular, exatamente assim),
+         ao lado do index.html no repositório.
+         Copie um cartão <a class="cartao-pdf"> inteiro e cole aqui dentro,
          em qualquer lugar. Troque o título e coloque o arquivo no href,
-         por exemplo: href="poesias/amizade.pdf"
+         por exemplo: href="poesia/amizade.pdf"
          Não precisa se preocupar com a ordem: o JavaScript coloca cada
          poesia no grupo da letra certa e ordena tudo de A a Z sozinho.
          Ao tocar no cartão, o PDF abre sobreposto à página (na caixa
          de pontas arredondadas do fim do HTML), sem trocar de página. -->
-    <div id="grupos-poesias">
-      <a class="cartao-pdf" href="poesias/angustia.pdf">
+    <div id="grupos-poesia">
+      <a class="cartao-pdf" href="poesia/angustia.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Angústia</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/angustia-se-tu-pudesses.pdf">
+      <a class="cartao-pdf" href="poesia/angustia-se-tu-pudesses.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Angústia (Se tu pudesses)</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/contraste.pdf">
+      <a class="cartao-pdf" href="poesia/contraste.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Contraste</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/despedida.pdf">
+      <a class="cartao-pdf" href="poesia/despedida.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Despedida</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/eu-vi-voce-chorar.pdf">
+      <a class="cartao-pdf" href="poesia/eu-vi-voce-chorar.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Eu vi você chorar</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/foi-eu.pdf">
+      <a class="cartao-pdf" href="poesia/foi-eu.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Foi eu</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/incompreensao.pdf">
+      <a class="cartao-pdf" href="poesia/incompreensao.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Incompreensão</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/minha-admiracao.pdf">
+      <a class="cartao-pdf" href="poesia/minha-admiracao.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Minha admiração</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/nao-fique-triste.pdf">
+      <a class="cartao-pdf" href="poesia/nao-fique-triste.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Não fique triste</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/nao-te-posso-perdoar.pdf">
+      <a class="cartao-pdf" href="poesia/nao-te-posso-perdoar.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Não te posso perdoar</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/nostalgia.pdf">
+      <a class="cartao-pdf" href="poesia/nostalgia.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Nostalgia</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/o-nosso-amor.pdf">
+      <a class="cartao-pdf" href="poesia/o-nosso-amor.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>O nosso amor</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/se-tu-soubesses-me-compreender.pdf">
+      <a class="cartao-pdf" href="poesia/se-tu-soubesses-me-compreender.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Se tu soubesses me compreender</strong>
         <small>Toque para abrir</small>
       </a>
-      <a class="cartao-pdf" href="poesias/solidao.pdf">
+      <a class="cartao-pdf" href="poesia/solidao.pdf">
         <span class="selo-pdf">PDF</span>
         <strong>Solidão</strong>
         <small>Toque para abrir</small>
@@ -319,4 +321,4 @@
      JavaScript rodar. -->
 <script src="script.js"></script>
 </body>
-</html></html></html></html></html>
+</html></html></html></html></html></html>
