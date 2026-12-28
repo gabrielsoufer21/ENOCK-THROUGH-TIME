@@ -80,8 +80,8 @@ function organizarDeAaZ(opcoes) {
 
 // Poesias: o título de cada cartão é o texto dentro do <strong>
 organizarDeAaZ({
-  lista: document.querySelector("#lista-poesias"),
-  container: document.querySelector("#grupos-poesias"),
+  lista: document.querySelector("#lista-poesia"),
+  container: document.querySelector("#grupos-poesia"),
   indice: document.querySelector("#indice-letras"),
   seletor: ".cartao-pdf",
   pegarTitulo: (cartao) => cartao.querySelector("strong").textContent.trim(),
