@@ -5,19 +5,12 @@ function mostrarAviso(mensagem) {
   aviso.textContent = mensagem;
 }
 
-// ===== Poesias de A a Z: agrupar e ordenar automaticamente =====
-// Cada PDF vai para o grupo da primeira letra do título:
-// começa com A fica no grupo A, com B no grupo B... até o Z.
-// Você pode colar cartões novos em qualquer ordem no HTML:
-// este código organiza tudo sozinho quando a página abre.
-const listaPoesias = document.querySelector("#lista-poesias");
-const gruposPoesias = document.querySelector("#grupos-poesias");
-const indiceLetras = document.querySelector("#indice-letras");
-
-function tituloDaPoesia(cartao) {
-  return cartao.querySelector("strong").textContent.trim();
-}
-
+// ===== Poesias e músicas de A a Z: agrupar e ordenar sozinho =====
+// A mesma organização serve para as duas seções: cada poesia e cada
+// música vai para o grupo da primeira letra do título — começa com A
+// fica no grupo A, com B no grupo B... até o Z. Você pode colar itens
+// novos em qualquer ordem no HTML: este código organiza tudo sozinho
+// quando a página abre e monta o índice de letras para escolher.
 function letraInicial(titulo) {
   // Tira os acentos para "Árvore" cair no grupo A e "Éden" no grupo E
   const semAcento = titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -26,61 +19,89 @@ function letraInicial(titulo) {
   return /[A-Z]/.test(primeira) ? primeira : "#";
 }
 
-// 1) Ordena todos os cartões pelo título, em ordem alfabética
-const cartoes = Array.from(gruposPoesias.querySelectorAll(".cartao-pdf"));
-cartoes.sort((a, b) =>
-  tituloDaPoesia(a).localeCompare(tituloDaPoesia(b), "pt-BR")
-);
+function organizarDeAaZ(opcoes) {
+  // 1) Ordena todos os itens pelo título, em ordem alfabética
+  const itens = Array.from(opcoes.container.querySelectorAll(opcoes.seletor));
+  itens.sort((a, b) =>
+    opcoes.pegarTitulo(a).localeCompare(opcoes.pegarTitulo(b), "pt-BR")
+  );
 
-// 2) Separa os cartões em grupos por letra (A, B, C... Z, e # por último)
-const grupos = new Map();
-cartoes.forEach((cartao) => {
-  const letra = letraInicial(tituloDaPoesia(cartao));
-  if (!grupos.has(letra)) grupos.set(letra, []);
-  grupos.get(letra).push(cartao);
-});
-const letrasOrdenadas = Array.from(grupos.keys()).sort((a, b) => {
-  if (a === "#") return 1;
-  if (b === "#") return -1;
-  return a.localeCompare(b, "pt-BR");
-});
-
-// 3) Monta na tela um grupo para cada letra, com cabeçalho e grade
-gruposPoesias.innerHTML = "";
-letrasOrdenadas.forEach((letra) => {
-  const grupo = document.createElement("section");
-  grupo.className = "grupo-letra";
-  grupo.id = "letra-" + letra.toLowerCase();
-
-  const cabecalho = document.createElement("h3");
-  cabecalho.className = "letra-cabecalho";
-  const quantidade = grupos.get(letra).length;
-  cabecalho.innerHTML =
-    '<span class="letra">' + letra + "</span>" +
-    '<span class="linha"></span>' +
-    '<span class="quantidade">' +
-    quantidade + (quantidade === 1 ? " poesia" : " poesias") +
-    "</span>";
-  grupo.appendChild(cabecalho);
-
-  const grade = document.createElement("div");
-  grade.className = "grade";
-  grupos.get(letra).forEach((cartao) => grade.appendChild(cartao));
-  grupo.appendChild(grade);
-  gruposPoesias.appendChild(grupo);
-
-  // 4) Botão da letra no índice: rola a lista até aquele grupo
-  const botaoLetra = document.createElement("button");
-  botaoLetra.type = "button";
-  botaoLetra.textContent = letra;
-  botaoLetra.setAttribute("aria-label", "Ir para as poesias da letra " + letra);
-  botaoLetra.addEventListener("click", () => {
-    listaPoesias.scrollTo({
-      top: grupo.offsetTop - listaPoesias.offsetTop,
-      behavior: "smooth",
-    });
+  // 2) Separa os itens em grupos por letra (A, B, C... Z, e # por último)
+  const grupos = new Map();
+  itens.forEach((item) => {
+    const letra = letraInicial(opcoes.pegarTitulo(item));
+    if (!grupos.has(letra)) grupos.set(letra, []);
+    grupos.get(letra).push(item);
   });
-  indiceLetras.appendChild(botaoLetra);
+  const letrasOrdenadas = Array.from(grupos.keys()).sort((a, b) => {
+    if (a === "#") return 1;
+    if (b === "#") return -1;
+    return a.localeCompare(b, "pt-BR");
+  });
+
+  // 3) Monta na tela um grupo para cada letra, com cabeçalho e grade
+  opcoes.container.innerHTML = "";
+  letrasOrdenadas.forEach((letra) => {
+    const grupo = document.createElement("section");
+    grupo.className = "grupo-letra";
+    grupo.id = opcoes.prefixoId + letra.toLowerCase();
+
+    const cabecalho = document.createElement("h3");
+    cabecalho.className = "letra-cabecalho";
+    const quantidade = grupos.get(letra).length;
+    cabecalho.innerHTML =
+      '<span class="letra">' + letra + "</span>" +
+      '<span class="linha"></span>' +
+      '<span class="quantidade">' +
+      quantidade + " " + (quantidade === 1 ? opcoes.singular : opcoes.plural) +
+      "</span>";
+    grupo.appendChild(cabecalho);
+
+    const grade = document.createElement("div");
+    grade.className = "grade";
+    grupos.get(letra).forEach((item) => grade.appendChild(item));
+    grupo.appendChild(grade);
+    opcoes.container.appendChild(grupo);
+
+    // 4) Botão da letra no índice: rola a lista até aquele grupo
+    const botaoLetra = document.createElement("button");
+    botaoLetra.type = "button";
+    botaoLetra.textContent = letra;
+    botaoLetra.setAttribute("aria-label", opcoes.rotuloIndice + letra);
+    botaoLetra.addEventListener("click", () => {
+      opcoes.lista.scrollTo({
+        top: grupo.offsetTop - opcoes.lista.offsetTop,
+        behavior: "smooth",
+      });
+    });
+    opcoes.indice.appendChild(botaoLetra);
+  });
+}
+
+// Poesias: o título de cada cartão é o texto dentro do <strong>
+organizarDeAaZ({
+  lista: document.querySelector("#lista-poesias"),
+  container: document.querySelector("#grupos-poesias"),
+  indice: document.querySelector("#indice-letras"),
+  seletor: ".cartao-pdf",
+  pegarTitulo: (cartao) => cartao.querySelector("strong").textContent.trim(),
+  singular: "poesia",
+  plural: "poesias",
+  prefixoId: "letra-",
+  rotuloIndice: "Ir para as poesias da letra ",
+});
+
+// Músicas: a mesma coisa, com o nome de cada música como título
+organizarDeAaZ({
+  lista: document.querySelector("#lista-musicas"),
+  container: document.querySelector("#grupos-musicas"),
+  indice: document.querySelector("#indice-letras-musicas"),
+  seletor: ".item-musica",
+  pegarTitulo: (item) => item.querySelector(".nome-musica").textContent.trim(),
+  singular: "música",
+  plural: "músicas",
+  prefixoId: "musica-letra-",
+  rotuloIndice: "Ir para as músicas da letra ",
 });
 
 // ===== PDFs: enquanto o href for "#", avisa que falta o arquivo =====
