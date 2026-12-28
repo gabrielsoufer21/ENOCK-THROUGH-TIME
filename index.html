@@ -16,7 +16,7 @@
 
     document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
   </script>
-
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -138,88 +138,97 @@
 <section class="secao musicas" id="musicas">
   <p class="secao-etiqueta">Parte II</p>
   <h2>Músicas</h2>
-  <p class="secao-dica">Role a lista para ver todas as músicas. Toque no ▶ para ouvir.</p>
+  <p class="secao-dica">
+    As músicas ficam em ordem alfabética, agrupadas pela primeira letra
+    do nome: as de A no grupo A, as de B no grupo B, e assim até o Z.
+    Role a lista e toque no ▶ para ouvir.
+  </p>
 
   <!-- Rolagem separada da seção de poesias: cada uma tem sua barra. -->
-  <div class="lista-rolavel" aria-label="Lista de músicas em áudio">
-    <div class="grade">
-      <div class="coluna">
-        <!-- Para cada música real, coloque o arquivo no src do <audio>,
-             por exemplo: src="musicas/minha-musica.mp3" -->
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 1</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 1">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
-        </div>
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 3</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 3">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
-        </div>
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 5</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 5">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
-        </div>
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 7</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 7">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
+  <div class="lista-rolavel" id="lista-musicas" aria-label="Lista de músicas em áudio, de A a Z">
+    <!-- Índice de letras (A, B, C...): o JavaScript monta os botões
+         só com as letras que têm música. Toque numa letra para pular
+         direto para aquele grupo, igualzinho às poesias. -->
+    <nav class="indice-letras" id="indice-letras-musicas" aria-label="Ir para a letra"></nav>
+
+    <!-- COMO ADICIONAR UMA MÚSICA NOVA:
+         copie um bloco <div class="item-musica"> inteiro e cole aqui
+         dentro, em qualquer lugar. Troque o nome da música, o
+         aria-label do botão e coloque o arquivo no src do <audio>,
+         por exemplo: src="musicas/minha-musica.mp3"
+         Não precisa se preocupar com a ordem: o JavaScript coloca cada
+         música no grupo da letra certa e ordena tudo de A a Z sozinho. -->
+    <div id="grupos-musicas">
+      <div class="item-musica">
+        <p class="nome-musica">Saudade boa (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Saudade boa (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
         </div>
       </div>
-
-      <div class="coluna">
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 2</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 2">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
+      <div class="item-musica">
+        <p class="nome-musica">Amanhecer (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Amanhecer (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
         </div>
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 4</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 4">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
+      </div>
+      <div class="item-musica">
+        <p class="nome-musica">Canto da manhã (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Canto da manhã (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
         </div>
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 6</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 6">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
+      </div>
+      <div class="item-musica">
+        <p class="nome-musica">Brisa do campo (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Brisa do campo (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
         </div>
-        <div class="item-musica">
-          <p class="nome-musica">Nome da música 8</p>
-          <div class="player">
-            <button class="botao-play" type="button" aria-label="Tocar Nome da música 8">▶</button>
-            <div class="onda" aria-hidden="true"></div>
-            <span class="duracao">0:00</span>
-            <audio preload="metadata" src=""></audio>
-          </div>
+      </div>
+      <div class="item-musica">
+        <p class="nome-musica">Zelo e carinho (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Zelo e carinho (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
+        </div>
+      </div>
+      <div class="item-musica">
+        <p class="nome-musica">Fé e esperança (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Fé e esperança (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
+        </div>
+      </div>
+      <div class="item-musica">
+        <p class="nome-musica">Versos cantados (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Versos cantados (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
+        </div>
+      </div>
+      <div class="item-musica">
+        <p class="nome-musica">Alvorada serena (exemplo)</p>
+        <div class="player">
+          <button class="botao-play" type="button" aria-label="Tocar Alvorada serena (exemplo)">▶</button>
+          <div class="onda" aria-hidden="true"></div>
+          <span class="duracao">0:00</span>
+          <audio preload="metadata" src=""></audio>
         </div>
       </div>
     </div>
@@ -235,4 +244,4 @@
      JavaScript rodar. -->
 <script src="script.js"></script>
 </body>
-</html></html>
+</html></html></html>
