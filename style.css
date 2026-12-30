@@ -18,14 +18,11 @@
   --serifada: Georgia, "Times New Roman", Times, serif;
   --sem-serifa: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-
 * { box-sizing: border-box; }
-
 html {
   /* Faz os botões Poesias/Músicas descerem suavemente até a seção */
   scroll-behavior: smooth;
 }
-
 body {
   font-family: var(--sem-serifa);
   margin: 0;
@@ -33,9 +30,7 @@ body {
   background: var(--marfim);
   -webkit-font-smoothing: antialiased;
 }
-
 ::selection { background: rgba(176, 141, 87, 0.35); }
-
 /* ===== Topo: foto bem grande, de ponta a ponta, com o nome
    sobreposto por cima dela na parte de baixo ===== */
 .topo {
@@ -50,7 +45,6 @@ body {
   color: var(--marfim);
   border-bottom: 1px solid var(--dourado);
 }
-
 /* Véu escuro na parte de baixo da foto: é ele que deixa o nome
    legível por cima da foto, seja ela clara ou escura */
 .topo::before {
@@ -66,7 +60,6 @@ body {
   );
   pointer-events: none;
 }
-
 /* Moldura interna fina dourada por cima da foto, como a borda
    de um quadro clássico */
 .topo::after {
@@ -77,7 +70,6 @@ body {
   border: 1px solid rgba(201, 168, 106, 0.45);
   pointer-events: none;
 }
-
 /* O texto sobreposto na foto: fica na parte de baixo, centralizado,
    por cima do véu escuro */
 .topo-texto {
@@ -88,7 +80,6 @@ body {
   padding: 140px 24px 58px;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
-
 /* Etiqueta pequena acima do nome, com letras bem espaçadas */
 .topo-etiqueta {
   margin: 0 0 18px;
@@ -97,7 +88,6 @@ body {
   text-transform: uppercase;
   color: var(--dourado-claro);
 }
-
 .topo h1 {
   margin: 0;
   font-family: var(--serifada);
@@ -105,7 +95,6 @@ body {
   font-size: clamp(44px, 11vw, 78px);
   letter-spacing: 0.06em;
 }
-
 /* Ornamento: duas linhas finas com um losango no meio */
 .ornamento {
   display: flex;
@@ -115,23 +104,19 @@ body {
   max-width: 320px;
   margin: 24px auto 0;
 }
-
 .ornamento span {
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--dourado));
 }
-
 .ornamento span:last-child {
   background: linear-gradient(90deg, var(--dourado), transparent);
 }
-
 .ornamento i {
   font-style: normal;
   font-size: 10px;
   color: var(--dourado-claro);
 }
-
 /* A foto bem grande: ocupa o topo inteiro, de ponta a ponta.
    O object-fit: cover faz ela preencher tudo sem distorcer,
    cortando só o excesso das bordas. */
@@ -146,7 +131,6 @@ body {
   object-position: center;
   display: block;
 }
-
 /* Enquanto a foto real não chega, este espaço reservado ocupa
    o mesmo tamanho grande, com o monograma no lugar dela */
 .foto-vazia {
@@ -159,7 +143,6 @@ body {
   background: linear-gradient(165deg, #2c4033, #1a2820);
   color: rgba(247, 243, 234, 0.85);
 }
-
 /* Monograma "E" dentro de um círculo fino, no lugar da foto */
 .foto-monograma {
   width: 140px;
@@ -173,13 +156,11 @@ body {
   font-size: 72px;
   color: var(--dourado-claro);
 }
-
 .foto-legenda {
   font-size: 11px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
 }
-
 /* ===== Apresentação em marfim + botões formais ===== */
 .apresentacao {
   max-width: 720px;
@@ -187,28 +168,24 @@ body {
   padding: 64px 24px 72px;
   text-align: center;
 }
-
 .texto {
   font-family: var(--serifada);
   font-size: 20px;
   line-height: 1.85;
   margin: 0 0 42px;
 }
-
 /* Letra capitular: a primeira letra grande, como em livro antigo */
 .texto::first-letter {
   font-size: 52px;
   line-height: 1;
   color: var(--dourado);
 }
-
 .botoes {
   display: flex;
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
 }
-
 /* Botão de contorno fino; ao passar o mouse, preenche de verde */
 .botao {
   background: transparent;
@@ -222,19 +199,16 @@ body {
   border-radius: 2px;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
-
 .botao:hover, .botao:active {
   background: var(--verde);
   border-color: var(--verde);
   color: var(--marfim);
 }
-
 /* ===== Seções ===== */
 .secao {
   padding: 72px 20px 80px;
   scroll-margin-top: 12px;
 }
-
 /* "Parte I" / "Parte II": etiqueta dourada acima do título */
 .secao-etiqueta {
   text-align: center;
@@ -244,7 +218,6 @@ body {
   text-transform: uppercase;
   color: var(--dourado);
 }
-
 .secao h2 {
   text-align: center;
   font-family: var(--serifada);
@@ -253,7 +226,6 @@ body {
   letter-spacing: 0.04em;
   margin: 0 0 14px;
 }
-
 .secao-dica {
   text-align: center;
   font-family: var(--serifada);
@@ -264,21 +236,17 @@ body {
   line-height: 1.7;
   color: var(--suave);
 }
-
 .poesia {
   background: var(--papel);
   border-top: 1px solid var(--linha);
 }
-
 /* Músicas em verde profundo, para contrastar com as poesias claras */
 .musicas {
   background: linear-gradient(180deg, var(--verde), #16211a);
   color: var(--marfim);
   border-top: 1px solid var(--dourado);
 }
-
 .musicas .secao-dica { color: rgba(247, 243, 234, 0.72); }
-
 /* Caixa com rolagem própria: cada seção tem a sua barra lateral.
    É aqui que cabem muitos PDFs e muitos áudios sem esticar a página. */
 .lista-rolavel {
@@ -294,26 +262,22 @@ body {
   scrollbar-width: thin;
   scrollbar-color: rgba(176, 141, 87, 0.7) transparent;
 }
-
 .musicas .lista-rolavel {
   background: rgba(247, 243, 234, 0.03);
   border-color: rgba(201, 168, 106, 0.35);
 }
-
 .lista-rolavel::-webkit-scrollbar { width: 8px; }
 .lista-rolavel::-webkit-scrollbar-track { background: transparent; }
 .lista-rolavel::-webkit-scrollbar-thumb {
   background: rgba(176, 141, 87, 0.7);
   border-radius: 999px;
 }
-
 /* Grade de 2 colunas dentro de cada letra, nas poesias e nas músicas */
 .grade {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
-
 /* ===== Poesias e músicas de A a Z =====
    O mesmo índice de letras e os mesmos grupos servem para as duas
    seções; nas músicas, as regras .musicas abaixo só trocam as cores
@@ -325,7 +289,6 @@ body {
   gap: 8px;
   margin-bottom: 26px;
 }
-
 .indice-letras button {
   width: 40px;
   height: 40px;
@@ -338,29 +301,24 @@ body {
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
-
 .indice-letras button:hover, .indice-letras button:active {
   background: var(--verde);
   color: var(--marfim);
 }
-
 /* Nas músicas (fundo verde), os botões das letras ficam em marfim
    com fio dourado, e se preenchem de dourado ao passar o dedo */
 .musicas .indice-letras button {
   border-color: rgba(201, 168, 106, 0.5);
   color: var(--marfim);
 }
-
 .musicas .indice-letras button:hover,
 .musicas .indice-letras button:active {
   background: var(--dourado-claro);
   color: var(--verde);
 }
-
 /* Um grupo para cada letra: A, B, C... até Z */
 .grupo-letra { margin-bottom: 34px; }
 .grupo-letra:last-child { margin-bottom: 4px; }
-
 /* Cabeçalho da letra: fica grudado no topo enquanto você rola o grupo,
    para sempre saber em que letra está */
 .letra-cabecalho {
@@ -374,7 +332,6 @@ body {
   padding: 10px 2px 8px;
   background: linear-gradient(180deg, var(--papel) 78%, rgba(251, 248, 241, 0));
 }
-
 /* A letra em serifada itálica dourada, sem círculo */
 .letra-cabecalho .letra {
   flex: none;
@@ -384,30 +341,25 @@ body {
   line-height: 1;
   color: var(--dourado);
 }
-
 .letra-cabecalho .linha {
   flex: 1;
   height: 1px;
   background: var(--linha);
 }
-
 .letra-cabecalho .quantidade {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--suave);
 }
-
 /* Nas músicas, o cabeçalho da letra gruda sobre o verde profundo
    (em vez do papel claro das poesias) */
 .musicas .letra-cabecalho {
   background: linear-gradient(180deg, #1d2c22 78%, rgba(29, 44, 34, 0));
 }
-
 .musicas .letra-cabecalho .quantidade {
   color: rgba(247, 243, 234, 0.65);
 }
-
 /* ===== Cartões das poesias: papel branco com fio dourado ===== */
 .cartao-pdf {
   display: flex;
@@ -424,7 +376,6 @@ body {
   box-shadow: 0 12px 24px -18px rgba(38, 35, 29, 0.45);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 /* Destaque: o JavaScript coloca a classe "destacado" quando o mouse
    passa por cima ou o dedo toca no cartão (e tira quando sai).
    O cartão levanta um pouco, cresce e ganha uma sombra maior,
@@ -436,12 +387,10 @@ body {
   transform: translateY(-4px) scale(1.02);
   box-shadow: 0 22px 34px -16px rgba(38, 35, 29, 0.4);
 }
-
 .cartao-pdf:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 /* Selo PDF discreto: só contorno vinho, sem fundo gritante */
 .selo-pdf {
   border: 1px solid rgba(110, 43, 43, 0.55);
@@ -451,20 +400,17 @@ body {
   padding: 3px 8px 3px 10px;
   border-radius: 2px;
 }
-
 .cartao-pdf strong {
   font-family: var(--serifada);
   font-weight: 400;
   font-size: 20px;
 }
-
 .cartao-pdf small {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--suave);
 }
-
 /* ===== Músicas: painéis finos sobre o verde ===== */
 /* Cada música (nome + player) também se sobressai com a classe
    "destacado" que o JavaScript coloca ao passar o mouse ou tocar. */
@@ -476,7 +422,6 @@ body {
   transition: transform 0.2s ease, background 0.2s ease,
     border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .item-musica.destacado {
   position: relative;
   z-index: 2;
@@ -485,20 +430,17 @@ body {
   transform: translateY(-4px) scale(1.02);
   box-shadow: 0 22px 34px -16px rgba(0, 0, 0, 0.6);
 }
-
 .nome-musica {
   margin: 0 0 14px;
   font-family: var(--serifada);
   font-size: 18px;
   color: var(--marfim);
 }
-
 .player {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-
 /* Botão de play: círculo de fio dourado que se preenche ao tocar */
 .botao-play {
   flex: none;
@@ -512,12 +454,10 @@ body {
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
-
 .botao-play:hover, .botao-play:active {
   background: var(--dourado-claro);
   color: var(--verde);
 }
-
 /* Ondinha sonora desenhada pelo JavaScript, em dourado fosco */
 .onda {
   flex: 1;
@@ -528,23 +468,19 @@ body {
   min-width: 0;
   overflow: hidden;
 }
-
 .onda span {
   flex: 1;
   min-width: 2px;
   background: rgba(201, 168, 106, 0.75);
   border-radius: 999px;
 }
-
 .player.tocando .onda span {
   animation: dancar 0.7s ease-in-out infinite alternate;
 }
-
 @keyframes dancar {
   from { transform: scaleY(0.55); }
   to { transform: scaleY(1.15); }
 }
-
 .duracao {
   flex: none;
   font-size: 13px;
@@ -552,7 +488,6 @@ body {
   color: rgba(247, 243, 234, 0.75);
   font-variant-numeric: tabular-nums;
 }
-
 /* ===== PDF sobreposto à página =====
    Ao tocar num cartão, o PDF não troca de página: ele aparece por
    cima de todo o site, dentro de uma caixa de pontas arredondadas,
@@ -560,7 +495,6 @@ body {
    página principal. Atrás da caixa, o site fica escurecido. */
 /* Com o PDF aberto, a página de trás não rola */
 body.pdf-aberto { overflow: hidden; }
-
 .pdf-sobreposto {
   position: fixed;
   inset: 0;
@@ -574,15 +508,12 @@ body.pdf-aberto { overflow: hidden; }
   -webkit-backdrop-filter: blur(6px);
   animation: pdf-aparecer 0.25s ease both;
 }
-
 /* Escondido até alguém tocar num cartão de poesia */
 .pdf-sobreposto[hidden] { display: none; }
-
 @keyframes pdf-aparecer {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-
 /* A forma de pontas arredondadas que guarda o PDF */
 .pdf-caixa {
   position: relative;
@@ -596,12 +527,10 @@ body.pdf-aberto { overflow: hidden; }
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
   animation: pdf-subir 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
 @keyframes pdf-subir {
   from { opacity: 0; transform: translateY(18px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 /* Círculo com × na parte de cima, sobre a borda da caixa:
    tocar nele fecha o PDF e volta à página principal */
 .pdf-fechar {
@@ -621,25 +550,21 @@ body.pdf-aberto { overflow: hidden; }
   box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6);
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-
 .pdf-fechar:hover, .pdf-fechar:active {
   background: var(--dourado-claro);
   color: var(--verde);
   transform: scale(1.06);
 }
-
 .pdf-fechar:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 /* Cabeçalho da caixa: etiqueta pequena + título da poesia.
    O respiro à direita deixa o título longe do círculo do × */
 .pdf-cabecalho {
   padding: 20px 88px 14px 26px;
   border-bottom: 1px solid var(--linha);
 }
-
 .pdf-etiqueta {
   margin: 0 0 4px;
   font-size: 10px;
@@ -647,14 +572,12 @@ body.pdf-aberto { overflow: hidden; }
   text-transform: uppercase;
   color: var(--dourado);
 }
-
 .pdf-titulo {
   margin: 0;
   font-family: var(--serifada);
   font-size: 24px;
   color: var(--tinta);
 }
-
 /* Link discreto de reserva, embaixo do título */
 .pdf-abrir-arquivo {
   display: inline-block;
@@ -664,16 +587,13 @@ body.pdf-aberto { overflow: hidden; }
   text-transform: uppercase;
   color: var(--suave);
 }
-
 .pdf-abrir-arquivo[hidden] { display: none; }
-
 /* Corpo da caixa: é aqui que o PDF aparece, ocupando o resto */
 .pdf-corpo {
   flex: 1;
   min-height: 0;
   padding: 14px;
 }
-
 .pdf-quadro {
   display: block;
   width: 100%;
@@ -682,9 +602,7 @@ body.pdf-aberto { overflow: hidden; }
   border-radius: 18px;
   background: #ffffff;
 }
-
 .pdf-quadro[hidden] { display: none; }
-
 /* Aviso no lugar do PDF enquanto o cartão é só um exemplo */
 .pdf-exemplo {
   height: 100%;
@@ -700,9 +618,7 @@ body.pdf-aberto { overflow: hidden; }
   font-style: italic;
   line-height: 1.7;
 }
-
 .pdf-exemplo[hidden] { display: none; }
-
 .pdf-exemplo strong {
   display: block;
   margin-bottom: 12px;
@@ -711,12 +627,10 @@ body.pdf-aberto { overflow: hidden; }
   font-weight: 400;
   color: var(--tinta);
 }
-
 .pdf-exemplo p {
   margin: 0 auto;
   max-width: 420px;
 }
-
 /* Celular: a caixa ocupa quase a tela toda, mantendo as pontas
    arredondadas e o círculo do × na parte de cima */
 @media (max-width: 560px) {
@@ -728,7 +642,6 @@ body.pdf-aberto { overflow: hidden; }
   .pdf-corpo { padding: 10px; }
   .pdf-quadro, .pdf-exemplo { border-radius: 14px; }
 }
-
 /* ===== Galeria de fotos =====
    Seção curta depois das músicas: foto grande com moldura fina
    dourada, setas nas laterais, pontinhos e as miniaturas numa
@@ -739,16 +652,13 @@ body.pdf-aberto { overflow: hidden; }
   border-top: 1px solid var(--dourado);
   padding-bottom: 64px;
 }
-
 .galeria .secao-dica { margin-bottom: 30px; }
-
 /* O palco da foto grande: centralizado e sem esticar a seção */
 .galeria-palco {
   position: relative;
   max-width: 840px;
   margin: 0 auto;
 }
-
 /* A moldura: papel claro, fio dourado e cantos levemente
    arredondados, como uma fotografia emoldurada */
 .galeria-abrir {
@@ -765,12 +675,10 @@ body.pdf-aberto { overflow: hidden; }
   cursor: pointer;
   overflow: hidden;
 }
-
 .galeria-abrir:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 /* A foto grande preenche a moldura sem distorcer */
 .galeria-foto {
   position: absolute;
@@ -785,9 +693,7 @@ body.pdf-aberto { overflow: hidden; }
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-
 .galeria-foto.pronta { opacity: 1; }
-
 /* Espaço reservado da foto de exemplo, no verde do site */
 .galeria-reserva {
   position: absolute;
@@ -802,26 +708,22 @@ body.pdf-aberto { overflow: hidden; }
   background: linear-gradient(165deg, #2c4033, #1a2820);
   color: rgba(247, 243, 234, 0.9);
 }
-
 .galeria-reserva-ornamento {
   font-size: 12px;
   color: var(--dourado-claro);
 }
-
 .galeria-reserva-titulo {
   font-family: var(--serifada);
   font-style: italic;
   font-size: clamp(24px, 5vw, 34px);
   color: var(--marfim);
 }
-
 .galeria-reserva-arquivo {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(247, 243, 234, 0.7);
 }
-
 /* Setas discretas nas laterais: círculo verde com fio dourado */
 .galeria-seta {
   position: absolute;
@@ -840,20 +742,16 @@ body.pdf-aberto { overflow: hidden; }
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
-
 .galeria-seta:hover, .galeria-seta:active {
   background: var(--dourado-claro);
   color: var(--verde);
 }
-
 .galeria-seta:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 .galeria-anterior { left: 18px; }
 .galeria-proxima { right: 18px; }
-
 /* Legenda discreta embaixo da foto grande */
 .galeria-legenda {
   text-align: center;
@@ -864,7 +762,6 @@ body.pdf-aberto { overflow: hidden; }
   margin: 18px auto 0;
   min-height: 24px;
 }
-
 /* Pontinhos indicadores, um para cada foto */
 .galeria-pontos {
   display: flex;
@@ -872,7 +769,6 @@ body.pdf-aberto { overflow: hidden; }
   gap: 10px;
   margin-top: 12px;
 }
-
 .galeria-pontos button {
   width: 10px;
   height: 10px;
@@ -883,17 +779,14 @@ body.pdf-aberto { overflow: hidden; }
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-
 .galeria-pontos button.ativo {
   background: var(--dourado);
   transform: scale(1.25);
 }
-
 .galeria-pontos button:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 /* As miniaturas: UMA fileira só, sempre na horizontal até a
    última foto. O flex-wrap: nowrap impede quebrar para uma
    segunda linha embaixo; se houver muitas fotos, a fileira
@@ -911,14 +804,12 @@ body.pdf-aberto { overflow: hidden; }
   scrollbar-width: thin;
   scrollbar-color: rgba(176, 141, 87, 0.7) transparent;
 }
-
 .galeria-miniaturas::-webkit-scrollbar { height: 6px; }
 .galeria-miniaturas::-webkit-scrollbar-track { background: transparent; }
 .galeria-miniaturas::-webkit-scrollbar-thumb {
   background: rgba(176, 141, 87, 0.7);
   border-radius: 999px;
 }
-
 /* Cada miniatura tem tamanho fixo e não encolhe: é isso que faz
    a fileira continuar para o lado em vez de apertar as fotos */
 .galeria-miniatura {
@@ -935,12 +826,10 @@ body.pdf-aberto { overflow: hidden; }
   opacity: 0.72;
   transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 /* Tons discretos diferentes nos espaços reservados de exemplo,
    para já dar para ver a fileira navegando */
 .galeria-miniatura:nth-child(3n + 2) { background: linear-gradient(160deg, #4a3b28, #2b2118); }
 .galeria-miniatura:nth-child(3n) { background: linear-gradient(160deg, #37452f, #20291c); }
-
 .galeria-miniatura img {
   position: absolute;
   inset: 0;
@@ -949,11 +838,9 @@ body.pdf-aberto { overflow: hidden; }
   object-fit: cover;
   display: block;
 }
-
 /* Sem o arquivo ainda (exemplo), a imagem some e fica o fundo
    com o nome da foto */
 .galeria-miniatura.sem-foto img { display: none; }
-
 .galeria-miniatura span {
   position: absolute;
   left: 0;
@@ -967,26 +854,21 @@ body.pdf-aberto { overflow: hidden; }
   color: var(--marfim);
   background: linear-gradient(180deg, transparent, rgba(18, 27, 21, 0.78));
 }
-
 /* A miniatura da foto que está em destaque ganha a borda dourada */
 .galeria-miniatura.selecionada {
   opacity: 1;
   border-color: var(--dourado);
   box-shadow: 0 0 0 2px var(--dourado), 0 14px 24px -16px rgba(38, 35, 29, 0.55);
 }
-
 .galeria-miniatura:hover, .galeria-miniatura:active { opacity: 1; }
-
 .galeria-miniatura:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 /* ===== Foto ampliada sobreposta à página =====
    Mesmo padrão da caixa do PDF: pontas arredondadas, círculo
    com × na parte de cima e o site escurecido atrás. */
 body.foto-aberta { overflow: hidden; }
-
 .foto-sobreposta {
   position: fixed;
   inset: 0;
@@ -999,9 +881,7 @@ body.foto-aberta { overflow: hidden; }
   -webkit-backdrop-filter: blur(6px);
   animation: pdf-aparecer 0.25s ease both;
 }
-
 .foto-sobreposta[hidden] { display: none; }
-
 .foto-caixa {
   position: relative;
   width: min(920px, 100%);
@@ -1014,7 +894,6 @@ body.foto-aberta { overflow: hidden; }
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.65);
   animation: pdf-subir 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
 /* Círculo com × na parte de cima, sobre a borda da caixa */
 .foto-fechar {
   position: absolute;
@@ -1033,23 +912,19 @@ body.foto-aberta { overflow: hidden; }
   box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6);
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-
 .foto-fechar:hover, .foto-fechar:active {
   background: var(--dourado-claro);
   color: var(--verde);
   transform: scale(1.06);
 }
-
 .foto-fechar:focus-visible {
   outline: 2px solid var(--dourado);
   outline-offset: 3px;
 }
-
 .foto-cabecalho {
   padding: 20px 88px 14px 26px;
   border-bottom: 1px solid var(--linha);
 }
-
 .foto-etiqueta {
   margin: 0 0 4px;
   font-size: 10px;
@@ -1057,21 +932,18 @@ body.foto-aberta { overflow: hidden; }
   text-transform: uppercase;
   color: var(--dourado);
 }
-
 .foto-titulo {
   margin: 0;
   font-family: var(--serifada);
   font-size: 24px;
   color: var(--tinta);
 }
-
 .foto-corpo {
   position: relative;
   flex: 1;
   min-height: 0;
   padding: 14px;
 }
-
 /* A foto ampliada aparece inteira, sem cortar as bordas */
 .foto-ampliada {
   display: block;
@@ -1081,9 +953,7 @@ body.foto-aberta { overflow: hidden; }
   border-radius: 18px;
   background: var(--verde);
 }
-
 .foto-ampliada[hidden] { display: none; }
-
 /* Aviso no lugar da foto enquanto ela é só um exemplo */
 .foto-exemplo {
   height: 100%;
@@ -1099,9 +969,7 @@ body.foto-aberta { overflow: hidden; }
   font-style: italic;
   line-height: 1.7;
 }
-
 .foto-exemplo[hidden] { display: none; }
-
 .foto-exemplo strong {
   display: block;
   margin-bottom: 12px;
@@ -1110,15 +978,12 @@ body.foto-aberta { overflow: hidden; }
   font-weight: 400;
   color: var(--tinta);
 }
-
 .foto-exemplo p {
   margin: 0 auto;
   max-width: 420px;
 }
-
 .foto-anterior { left: 26px; }
 .foto-proxima { right: 26px; }
-
 /* Celular: foto um pouco mais alta, setas e miniaturas menores,
    mas a fileira continua sendo uma só, na horizontal */
 @media (max-width: 560px) {
@@ -1137,7 +1002,6 @@ body.foto-aberta { overflow: hidden; }
   .foto-anterior { left: 18px; }
   .foto-proxima { right: 18px; }
 }
-
 /* ===== Aviso + rodapé ===== */
 .aviso {
   min-height: 24px;
@@ -1149,7 +1013,6 @@ body.foto-aberta { overflow: hidden; }
   color: var(--suave);
   background: var(--marfim);
 }
-
 .rodape {
   text-align: center;
   padding: 26px 24px 44px;
@@ -1159,7 +1022,6 @@ body.foto-aberta { overflow: hidden; }
   text-transform: uppercase;
   color: var(--suave);
 }
-
 /* Quem prefere menos movimento: sem levantar/crescer, só muda a sombra */
 @media (prefers-reduced-motion: reduce) {
   .cartao-pdf, .item-musica, .botao, .botao-play, .pdf-fechar,
@@ -1167,7 +1029,6 @@ body.foto-aberta { overflow: hidden; }
   .cartao-pdf.destacado, .item-musica.destacado { transform: none; }
   .pdf-sobreposto, .pdf-caixa, .foto-sobreposta, .foto-caixa { animation: none; }
 }
-
 /* Celular bem estreito: mantém as 2 colunas, só aperta os espaços */
 @media (max-width: 420px) {
   .topo { padding: 52px 18px 60px; }
