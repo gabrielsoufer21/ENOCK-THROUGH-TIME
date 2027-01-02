@@ -1,0 +1,16 @@
+{
+  "name": "Enock de Souza",
+  "short_name": "Enock",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a2820",
+  "theme_color": "#1a2820",
+  "icons": [
+    {
+      "src": "imagens/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
